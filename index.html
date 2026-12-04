@@ -489,7 +489,6 @@
             isolation: isolate;
         }
 
-        /* Capa de imagen de fondo al 25% de transparencia sobre fondo negro al desplegar */
         .servicio-card::before {
             content: "";
             position: absolute;
@@ -884,18 +883,18 @@
             100% { border-color: rgba(0, 255, 204, 1); box-shadow: 0 0 22px rgba(0, 255, 204, 0.75); }
         }
 
-        /* --- PERFECT POINT (ESCENARIO ORBITAL GIRATORIO + BOTÓN CENTRAL INGRESAR) --- */
+        /* --- PERFECT POINT (CINTURÓN PLANETARIO 3D + LETRERO INTERCAMBIABLE NEÓN) --- */
         #perfect-point {
             justify-content: flex-start;
-            padding-top: 84px;
+            padding-top: 82px;
             text-align: center;
-            background: radial-gradient(circle at center, #0d1f1c 0%, #050505 72%);
+            background: radial-gradient(circle at center, #0c221e 0%, #050505 74%);
         }
 
         .pp-header {
-            max-width: 780px;
-            margin: 0 auto 6px auto;
-            z-index: 5;
+            max-width: 820px;
+            margin: 0 auto 4px auto;
+            z-index: 20;
         }
 
         .pp-header h2 {
@@ -906,20 +905,44 @@
             text-shadow: 0 0 14px rgba(0, 255, 204, 0.45);
         }
 
-        .pp-header p {
-            color: var(--text-muted);
-            font-size: 0.88rem;
-            margin-top: 3px;
+        .pp-marquee-banner {
+            margin-top: 6px;
+            min-height: 36px;
+            padding: 6px 18px;
+            border-radius: 999px;
+            background: rgba(0, 255, 204, 0.06);
+            border: 1px solid rgba(0, 255, 204, 0.35);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.96rem;
+            color: #e2e8f0;
+            letter-spacing: 0.4px;
+            box-shadow: 0 0 16px rgba(0, 255, 204, 0.16);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .pp-marquee-banner.cambiando {
+            opacity: 0;
+            transform: translateY(-4px);
+        }
+
+        .pp-neon-tag {
+            color: var(--cyan-neon);
+            font-weight: 900;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(0, 255, 204, 0.85), 0 0 22px rgba(0, 255, 204, 0.45);
         }
 
         .pp-badge-multimarca {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            margin-top: 6px;
-            padding: 4px 14px;
+            margin-top: 8px;
+            padding: 5px 16px;
             border-radius: 20px;
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             font-weight: bold;
             letter-spacing: 0.5px;
             color: var(--cyan-neon);
@@ -927,148 +950,57 @@
             border: 1px solid rgba(0, 255, 204, 0.35);
         }
 
-        .pp-orbit-stage {
-            --orbit-size: 500px;
-            --orbit-radius: 195px;
-            --orbit-duration: 48s;
+        /* Escenario 3D tipo cinturón planetario (estilo anillo de Saturno inclinado) */
+        .pp-planet-stage {
+            --belt-w: 620px;
+            --belt-h: 220px;
+            --belt-tilt: -18deg;
             position: relative;
-            width: var(--orbit-size);
-            height: var(--orbit-size);
+            width: var(--belt-w);
+            height: 360px;
             max-width: 96vw;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 4px auto;
+            margin: 6px auto 2px auto;
+            perspective: 1100px;
         }
 
-        .pp-orbit-ring {
+        .pp-saturn-ring {
             position: absolute;
-            width: calc(var(--orbit-radius) * 2);
-            height: calc(var(--orbit-radius) * 2);
+            top: 50%;
+            left: 50%;
+            width: var(--belt-w);
+            height: var(--belt-h);
+            transform: translate(-50%, -50%) rotate(var(--belt-tilt));
             border-radius: 50%;
-            border: 1px dashed rgba(0, 255, 204, 0.25);
+            border: 2px solid rgba(0, 255, 204, 0.35);
+            box-shadow:
+                0 0 24px rgba(0, 255, 204, 0.18),
+                inset 0 0 26px rgba(0, 255, 204, 0.12);
             pointer-events: none;
+            z-index: 4;
         }
 
-        .pp-orbit-rotator {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            animation: girar-orbita var(--orbit-duration) linear infinite;
-        }
-
-        .pp-orbit-stage:hover .pp-orbit-rotator,
-        .pp-orbit-stage:hover .pp-counter-rotate {
-            animation-play-state: paused;
-        }
-
-        @keyframes girar-orbita {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        @keyframes contrarrotar-orbita {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(-360deg); }
-        }
-
-        .pp-orbit-item {
+        .pp-saturn-ring::before {
+            content: "";
             position: absolute;
-            top: 50%;
-            left: 50%;
-            --angle: 0deg;
-            transform:
-                translate(-50%, -50%)
-                rotate(var(--angle))
-                translateY(calc(var(--orbit-radius) * -1))
-                rotate(calc(var(--angle) * -1));
-            z-index: 2;
+            inset: 12px;
+            border-radius: 50%;
+            border: 1px dashed rgba(0, 255, 204, 0.28);
         }
 
-        .pp-orbit-item:nth-child(1) { --angle: 0deg; }
-        .pp-orbit-item:nth-child(2) { --angle: 60deg; }
-        .pp-orbit-item:nth-child(3) { --angle: 120deg; }
-        .pp-orbit-item:nth-child(4) { --angle: 180deg; }
-        .pp-orbit-item:nth-child(5) { --angle: 240deg; }
-        .pp-orbit-item:nth-child(6) { --angle: 300deg; }
-
-        .pp-counter-rotate {
-            animation: contrarrotar-orbita var(--orbit-duration) linear infinite;
-        }
-
-        .pp-func-card {
-            width: 118px;
-            background: rgba(15, 15, 15, 0.95);
-            border: 1px solid rgba(0, 255, 204, 0.35);
-            border-radius: 14px;
-            padding: 8px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-            text-align: center;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
-            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
-        }
-
-        .pp-func-card:hover {
-            border-color: var(--cyan-neon);
-            box-shadow: 0 0 20px rgba(0, 255, 204, 0.45);
-            transform: scale(1.06);
-        }
-
-        .pp-func-media {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
-            background: rgba(0, 255, 204, 0.08);
-            border: 1px solid rgba(0, 255, 204, 0.35);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            flex-shrink: 0;
-        }
-
-        .pp-func-media i {
-            font-size: 1.15rem;
-            color: var(--cyan-neon);
-        }
-
-        .pp-func-media video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .pp-func-card h3 {
-            font-size: 0.72rem;
-            color: #ffffff;
-            line-height: 1.2;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
-        }
-
-        .pp-func-card h3 span {
-            color: var(--cyan-neon);
-            display: block;
-            font-size: 0.66rem;
-        }
-
+        /* Núcleo central fijo INGRESAR */
         .pp-center-btn-wrap {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 10;
+            position: relative;
+            z-index: 12;
         }
 
         .pp-btn-ingresar-central {
             width: 132px;
             height: 132px;
             border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, #19423a 0%, #07110f 78%);
+            background: radial-gradient(circle at 30% 25%, #1e4d44 0%, #071210 78%);
             border: 3px solid var(--cyan-neon);
             color: #ffffff;
             text-decoration: none;
@@ -1081,7 +1013,7 @@
             font-size: 1rem;
             letter-spacing: 1.2px;
             text-transform: uppercase;
-            box-shadow: 0 0 28px rgba(0, 255, 204, 0.5), inset 0 0 20px rgba(0, 255, 204, 0.22);
+            box-shadow: 0 0 32px rgba(0, 255, 204, 0.55), inset 0 0 22px rgba(0, 255, 204, 0.25);
             transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
             animation: pulso-core 2.6s ease-in-out infinite;
             cursor: pointer;
@@ -1113,37 +1045,104 @@
         }
 
         @keyframes pulso-core {
-            0%, 100% { box-shadow: 0 0 24px rgba(0, 255, 204, 0.45), inset 0 0 18px rgba(0, 255, 204, 0.18); }
-            50% { box-shadow: 0 0 38px rgba(0, 255, 204, 0.85), inset 0 0 26px rgba(0, 255, 204, 0.32); }
+            0%, 100% { box-shadow: 0 0 26px rgba(0, 255, 204, 0.45), inset 0 0 18px rgba(0, 255, 204, 0.18); }
+            50% { box-shadow: 0 0 40px rgba(0, 255, 204, 0.85), inset 0 0 28px rgba(0, 255, 204, 0.32); }
         }
 
-        @media (max-width: 600px) {
-            .pp-orbit-stage {
-                --orbit-size: 360px;
-                --orbit-radius: 132px;
+        /* Tarjetas en el cinturón planetario 3D (controladas en ángulo y profundidad por JS) */
+        .pp-belt-card-slot {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform-origin: center center;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+            will-change: transform, opacity, z-index;
+        }
+
+        .pp-func-card {
+            width: 112px;
+            background: rgba(12, 16, 16, 0.95);
+            border: 1px solid rgba(0, 255, 204, 0.45);
+            border-radius: 14px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            text-align: center;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.78);
+            cursor: default;
+        }
+
+        .pp-belt-card-slot:hover .pp-func-card {
+            border-color: var(--cyan-neon);
+            box-shadow: 0 0 22px rgba(0, 255, 204, 0.65);
+        }
+
+        .pp-func-media {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(0, 255, 204, 0.09);
+            border: 1px solid rgba(0, 255, 204, 0.38);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .pp-func-media i {
+            font-size: 1.1rem;
+            color: var(--cyan-neon);
+        }
+
+        .pp-func-card h3 {
+            font-size: 0.7rem;
+            color: #ffffff;
+            line-height: 1.2;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .pp-func-card h3 span {
+            color: var(--cyan-neon);
+            display: block;
+            font-size: 0.64rem;
+        }
+
+        @media (max-width: 680px) {
+            .pp-planet-stage {
+                --belt-w: 360px;
+                --belt-h: 138px;
+                height: 290px;
+            }
+            .pp-marquee-banner {
+                font-size: 0.82rem;
+                padding: 6px 12px;
             }
             .pp-func-card {
-                width: 92px;
+                width: 86px;
                 padding: 6px;
                 border-radius: 11px;
             }
             .pp-func-media {
-                width: 34px;
-                height: 34px;
+                width: 32px;
+                height: 32px;
             }
             .pp-func-media i {
-                font-size: 0.95rem;
+                font-size: 0.9rem;
             }
             .pp-func-card h3 {
-                font-size: 0.62rem;
+                font-size: 0.6rem;
             }
             .pp-btn-ingresar-central {
-                width: 98px;
-                height: 98px;
-                font-size: 0.8rem;
+                width: 96px;
+                height: 96px;
+                font-size: 0.78rem;
             }
             .pp-btn-ingresar-central i {
-                font-size: 1.2rem;
+                font-size: 1.15rem;
             }
         }
 
@@ -1151,7 +1150,7 @@
             margin-top: 2px;
             font-size: 0.8rem;
             color: var(--text-muted);
-            z-index: 5;
+            z-index: 20;
         }
 
         .pp-solicitar-link a {
@@ -1415,21 +1414,27 @@
             </div>
         </section>
 
-        <!-- PÁGINA 6: PERFECT POINT (BOTÓN INGRESAR EN MEDIO + FUNCIONES GIRANDO ALREDEDOR) -->
+        <!-- PÁGINA 6: PERFECT POINT (CINTURÓN PLANETARIO 3D + BOTÓN CENTRAL INGRESAR) -->
         <section id="perfect-point" class="pagina">
             <div class="pp-header">
                 <h2>Perfect Point</h2>
-                <p>Ecosistema integral de gestión comercial, generación con IA, pauta y analítica ejecutiva de <strong>Point Grid Media Agency</strong>.</p>
-                <div class="pp-badge-multimarca">
-                    <i class="fa-solid fa-layer-group"></i>
-                    <span>Gestión Multi-Marca • Demo gratuita de 12 días disponible al entrar</span>
+
+                <div class="pp-marquee-banner" id="pp-marquee-banner">
+                    <span id="pp-marquee-texto"><span class="pp-neon-tag">Presupuestos</span> claros para cada marca</span>
+                </div>
+
+                <div>
+                    <div class="pp-badge-multimarca">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Gestión de marketing multi-marca • Prueba tu demo gratis por 12 días</span>
+                    </div>
                 </div>
             </div>
 
-            <div class="pp-orbit-stage">
-                <div class="pp-orbit-ring"></div>
+            <div class="pp-planet-stage" id="pp-planet-stage">
+                <div class="pp-saturn-ring"></div>
 
-                <!-- Botón central fijo INGRESAR -->
+                <!-- Núcleo central fijo INGRESAR -->
                 <div class="pp-center-btn-wrap">
                     <a href="https://perfect-point-grid.streamlit.app" target="_blank" rel="noopener noreferrer" class="pp-btn-ingresar-central" title="Abrir plataforma Perfect Point">
                         <i class="fa-solid fa-right-to-bracket"></i>
@@ -1438,78 +1443,58 @@
                     </a>
                 </div>
 
-                <!-- Propiedades / funciones girando lentamente alrededor del botón central -->
-                <div class="pp-orbit-rotator">
-                    <!-- 01 -->
-                    <div class="pp-orbit-item">
-                        <div class="pp-counter-rotate">
-                            <div class="pp-func-card">
-                                <div class="pp-func-media" title="Listo para video de Presupuesto y Gastos">
-                                    <i class="fa-solid fa-wallet"></i>
-                                </div>
-                                <h3><span>01</span>Presupuesto y Gastos</h3>
-                            </div>
+                <!-- Tarjetas girando en cinturón planetario 3D (delante y detrás del núcleo) -->
+                <div class="pp-belt-card-slot">
+                    <div class="pp-func-card">
+                        <div class="pp-func-media">
+                            <i class="fa-solid fa-wallet"></i>
                         </div>
+                        <h3><span>01</span>Presupuesto y Gastos</h3>
                     </div>
+                </div>
 
-                    <!-- 02 -->
-                    <div class="pp-orbit-item">
-                        <div class="pp-counter-rotate">
-                            <div class="pp-func-card">
-                                <div class="pp-func-media" title="Listo para video de Generador IA">
-                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
-                                </div>
-                                <h3><span>02</span>Generador IA</h3>
-                            </div>
+                <div class="pp-belt-card-slot">
+                    <div class="pp-func-card">
+                        <div class="pp-func-media">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
                         </div>
+                        <h3><span>02</span>Generador IA</h3>
                     </div>
+                </div>
 
-                    <!-- 03 -->
-                    <div class="pp-orbit-item">
-                        <div class="pp-counter-rotate">
-                            <div class="pp-func-card">
-                                <div class="pp-func-media" title="Listo para video de Parrilla y Publicación">
-                                    <i class="fa-solid fa-calendar-check"></i>
-                                </div>
-                                <h3><span>03</span>Parrilla y Publicación</h3>
-                            </div>
+                <div class="pp-belt-card-slot">
+                    <div class="pp-func-card">
+                        <div class="pp-func-media">
+                            <i class="fa-solid fa-calendar-check"></i>
                         </div>
+                        <h3><span>03</span>Parrilla y Publicación</h3>
                     </div>
+                </div>
 
-                    <!-- 04 -->
-                    <div class="pp-orbit-item">
-                        <div class="pp-counter-rotate">
-                            <div class="pp-func-card">
-                                <div class="pp-func-media" title="Listo para video de Eventos y Briefs">
-                                    <i class="fa-solid fa-tent"></i>
-                                </div>
-                                <h3><span>04</span>Eventos y Briefs</h3>
-                            </div>
+                <div class="pp-belt-card-slot">
+                    <div class="pp-func-card">
+                        <div class="pp-func-media">
+                            <i class="fa-solid fa-tent"></i>
                         </div>
+                        <h3><span>04</span>Eventos y Briefs</h3>
                     </div>
+                </div>
 
-                    <!-- 05 -->
-                    <div class="pp-orbit-item">
-                        <div class="pp-counter-rotate">
-                            <div class="pp-func-card">
-                                <div class="pp-func-media" title="Listo para video de Resultados y Analítica">
-                                    <i class="fa-solid fa-chart-line"></i>
-                                </div>
-                                <h3><span>05</span>Resultados y Analítica</h3>
-                            </div>
+                <div class="pp-belt-card-slot">
+                    <div class="pp-func-card">
+                        <div class="pp-func-media">
+                            <i class="fa-solid fa-chart-line"></i>
                         </div>
+                        <h3><span>05</span>Resultados y Analítica</h3>
                     </div>
+                </div>
 
-                    <!-- 06 -->
-                    <div class="pp-orbit-item">
-                        <div class="pp-counter-rotate">
-                            <div class="pp-func-card">
-                                <div class="pp-func-media" title="Listo para video de Almacén Creativo & PDF">
-                                    <i class="fa-solid fa-folder-open"></i>
-                                </div>
-                                <h3><span>06</span>Almacén Creativo &amp; PDF</h3>
-                            </div>
+                <div class="pp-belt-card-slot">
+                    <div class="pp-func-card">
+                        <div class="pp-func-media">
+                            <i class="fa-solid fa-folder-open"></i>
                         </div>
+                        <h3><span>06</span>Almacén Creativo &amp; PDF</h3>
                     </div>
                 </div>
             </div>
@@ -1604,7 +1589,7 @@
         document.addEventListener('DOMContentLoaded', intentarReproducir);
         window.addEventListener('load', intentarReproducir);
 
-        // 2. Efecto Máquina de Escribir
+        // 2. Efecto Máquina de Escribir (Servicios)
         const frases = ["Consigue más ventas.", "Prospectos reales.", "Hacemos que tu marca explote.", "Multiplica tus seguidores."];
         let iFrase = 0;
         let iLetra = 0;
@@ -1758,6 +1743,81 @@
         }
 
         resetearIntervalo();
+
+        // 7. Letrero intercambiable con palabras clave en neón (Perfect Point)
+        const mensajesPerfectPoint = [
+            `<span class="pp-neon-tag">Presupuestos</span> claros y control de gastos por marca`,
+            `<span class="pp-neon-tag">Análisis con IA</span> y generación de campañas en segundos`,
+            `<span class="pp-neon-tag">Inspiración</span> constante para conectar con tu audiencia`,
+            `<span class="pp-neon-tag">Dashboard</span> ejecutivo, eventos, parrillas y mucho más`
+        ];
+        let indiceMensajePP = 0;
+        const bannerPP = document.getElementById("pp-marquee-banner");
+        const textoBannerPP = document.getElementById("pp-marquee-texto");
+
+        setInterval(() => {
+            if (!bannerPP || !textoBannerPP) return;
+            bannerPP.classList.add("cambiando");
+            setTimeout(() => {
+                indiceMensajePP = (indiceMensajePP + 1) % mensajesPerfectPoint.length;
+                textoBannerPP.innerHTML = mensajesPerfectPoint[indiceMensajePP];
+                bannerPP.classList.remove("cambiando");
+            }, 240);
+        }, 2800);
+
+        // 8. Cinturón planetario 3D alrededor del núcleo INGRESAR
+        const planetStage = document.getElementById("pp-planet-stage");
+        const beltSlots = Array.from(document.querySelectorAll(".pp-belt-card-slot"));
+        let beltAngle = 0;
+        let beltPausado = false;
+
+        if (planetStage) {
+            planetStage.addEventListener("mouseenter", () => { beltPausado = true; });
+            planetStage.addEventListener("mouseleave", () => { beltPausado = false; });
+        }
+
+        function renderCinturonPlanetario() {
+            if (!planetStage || !beltSlots.length) {
+                requestAnimationFrame(renderCinturonPlanetario);
+                return;
+            }
+
+            if (!beltPausado) {
+                beltAngle = (beltAngle + 0.0055) % (Math.PI * 2);
+            }
+
+            const stageW = planetStage.clientWidth || 620;
+            const esMovil = window.innerWidth <= 680;
+            const rx = Math.min(stageW * 0.44, esMovil ? 156 : 275);
+            const ry = esMovil ? 54 : 82;
+            const tiltRad = (-18 * Math.PI) / 180;
+            const cosT = Math.cos(tiltRad);
+            const sinT = Math.sin(tiltRad);
+            const total = beltSlots.length;
+
+            beltSlots.forEach((slot, idx) => {
+                const theta = beltAngle + (idx * (Math.PI * 2)) / total;
+                const localX = Math.cos(theta) * rx;
+                const localY = Math.sin(theta) * ry;
+                // sin(theta) > 0 => frente (más cerca); sin(theta) < 0 => atrás (más lejos)
+                const depth = Math.sin(theta);
+
+                const xRot = localX * cosT - localY * sinT;
+                const yRot = localX * sinT + localY * cosT;
+
+                const scale = 0.8 + ((depth + 1) / 2) * 0.34;
+                const opacity = 0.58 + ((depth + 1) / 2) * 0.42;
+                const zIndex = depth >= 0 ? 16 : 2;
+
+                slot.style.transform = `translate(-50%, -50%) translate3d(${xRot.toFixed(1)}px, ${yRot.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+                slot.style.opacity = opacity.toFixed(2);
+                slot.style.zIndex = zIndex;
+            });
+
+            requestAnimationFrame(renderCinturonPlanetario);
+        }
+
+        requestAnimationFrame(renderCinturonPlanetario);
     </script>
 </body>
 </html>
