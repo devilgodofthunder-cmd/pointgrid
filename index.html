@@ -837,6 +837,11 @@
             box-shadow: 0 0 15px #fff;
         }
 
+        .btn-enviar:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
         .neon-contacto-grid {
             display: flex;
             flex-wrap: wrap;
@@ -1381,20 +1386,28 @@
             <h2>Impulsa tu proyecto</h2>
             <p class="cta-contacto">Tu estrategia personalizada a un click de distancia</p>
 
-            <form class="form-contacto" action="mailto:contacto@pointgridmx.com" method="POST" enctype="text/plain">
-                <input type="text" name="Nombre" placeholder="Tu Nombre o Marca" required>
+            <!-- Envío directo a contacto@pointgridmx.com vía FormSubmit -->
+            <form id="form-contacto-directo" class="form-contacto" action="https://formsubmit.co/contacto@pointgridmx.com" method="POST">
+                <input type="hidden" name="_subject" value="Nuevo prospecto desde Point Grid Media Agency">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+
+                <input type="text" name="Nombre o Marca" placeholder="Tu Nombre o Marca" required>
                 <input type="tel" name="Telefono" placeholder="Número Telefónico" required>
-                <select name="Tipo" required>
+                <select name="Tipo de Perfil" required>
                     <option value="" disabled selected>¿Qué eres?</option>
-                    <option value="Empresa">Empresa / Negocio</option>
+                    <option value="Empresa / Negocio">Empresa / Negocio</option>
                     <option value="Emprendimiento">Emprendimiento</option>
-                    <option value="Artista">Artista / Músico</option>
+                    <option value="Artista / Músico">Artista / Músico</option>
                     <option value="Otro">Otro</option>
                 </select>
                 <textarea name="Mensaje" placeholder="Cuéntanos sobre tu proyecto..." required></textarea>
                 <button type="submit" class="btn-enviar">Enviar Mensaje</button>
             </form>
 
+            <p id="estado-envio-form" style="display:none; color: var(--cyan-neon); font-size: 0.9rem; font-weight: bold; text-align: center; max-width: 520px;"></p>
+
+            <!-- Botones de contacto directo (WhatsApp + correo desde app/correo del usuario) -->
             <div class="neon-contacto-grid">
                 <a href="https://wa.me/525667462837?text=Hola,%20vengo%20de%20pointgridmx.com%20me%20interesa%20impulsar%20mi%20marca" class="neon-btn-contacto wa-neon" target="_blank" rel="noopener noreferrer">
                     <i class="fa-brands fa-whatsapp"></i>
@@ -1818,6 +1831,46 @@
         }
 
         requestAnimationFrame(renderCinturonPlanetario);
+
+        // 9. Envío directo del formulario a contacto@pointgridmx.com vía FormSubmit
+        const formContactoDirecto = document.getElementById("form-contacto-directo");
+        const estadoEnvioForm = document.getElementById("estado-envio-form");
+
+        if (formContactoDirecto) {
+            formContactoDirecto.addEventListener("submit", function (e) {
+                e.preventDefault();
+                const btnSubmit = formContactoDirecto.querySelector(".btn-enviar");
+                const textoOriginal = btnSubmit.textContent;
+                btnSubmit.disabled = true;
+                btnSubmit.textContent = "Enviando...";
+
+                const formData = new FormData(formContactoDirecto);
+
+                fetch(formContactoDirecto.action, {
+                    method: "POST",
+                    body: formData,
+                    headers: { "Accept": "application/json" }
+                })
+                .then((res) => {
+                    if (res.ok) {
+                        formContactoDirecto.reset();
+                        if (estadoEnvioForm) {
+                            estadoEnvioForm.style.display = "block";
+                            estadoEnvioForm.textContent = "¡Mensaje enviado! Revisa tu correo (incluida la confirmación inicial de FormSubmit si es la primera vez).";
+                        }
+                    } else {
+                        throw new Error("Error en envío");
+                    }
+                })
+                .catch(() => {
+                    formContactoDirecto.submit();
+                })
+                .finally(() => {
+                    btnSubmit.disabled = false;
+                    btnSubmit.textContent = textoOriginal;
+                });
+            });
+        }
     </script>
 </body>
 </html>
