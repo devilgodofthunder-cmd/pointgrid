@@ -97,12 +97,12 @@
             left: 0;
             width: 100%;
             height: 100%;
-            padding: 80px 20px 30px 20px;
+            padding: 78px 20px 25px 20px;
             display: none;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
             opacity: 0;
             transform: translateY(20px);
             transition: opacity 0.4s ease, transform 0.4s ease;
@@ -123,7 +123,7 @@
         .social-bar {
             display: flex;
             gap: 22px;
-            margin-top: 10px;
+            margin-top: 6px;
             background: rgba(255, 255, 255, 0.06);
             padding: 8px 25px;
             border-radius: 30px;
@@ -253,8 +253,8 @@
         }
 
         #inicio h1 {
-            font-size: 3rem;
-            margin-bottom: 5px;
+            font-size: 2.75rem;
+            margin-bottom: 4px;
             text-transform: uppercase;
             letter-spacing: 2px;
             animation: levitar-neon 4s ease-in-out infinite;
@@ -265,12 +265,12 @@
         }
 
         .eslogan-inicio {
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             color: #ffffff;
             font-weight: 600;
             letter-spacing: 1.5px;
             text-transform: uppercase;
-            margin-bottom: 12px;
+            margin-bottom: 6px;
         }
 
         .eslogan-inicio span {
@@ -279,7 +279,7 @@
 
         .video-wrapper {
             width: 92%;
-            max-width: 640px;
+            max-width: 580px;
             aspect-ratio: 16 / 9;
             border-radius: 16px;
             overflow: hidden;
@@ -295,29 +295,135 @@
             display: block;
         }
 
+        /* --- COPY CINEMATOGRÁFICO DE IMPACTO DEBAJO DEL VIDEO --- */
+        .cinema-hook-box {
+            max-width: 780px;
+            width: 92%;
+            margin: 4px auto 2px auto;
+            padding: 12px 18px;
+            border-radius: 14px;
+            background: linear-gradient(90deg, rgba(0, 255, 204, 0) 0%, rgba(0, 255, 204, 0.08) 50%, rgba(0, 255, 204, 0) 100%);
+            border-top: 1px solid rgba(0, 255, 204, 0.35);
+            border-bottom: 1px solid rgba(0, 255, 204, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cinema-hook-box::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(0, 255, 204, 0.22), transparent);
+            animation: barrido-cine 4.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes barrido-cine {
+            0% { left: -120%; }
+            55%, 100% { left: 160%; }
+        }
+
+        .cinema-question {
+            font-size: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--cyan-neon);
+            letter-spacing: 3px;
+            margin-bottom: 4px;
+            animation: cine-pregunta 5s ease-in-out infinite;
+        }
+
+        .cinema-statement {
+            font-size: 1.28rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #ffffff;
+            line-height: 1.3;
+            letter-spacing: 1px;
+            animation: cine-titulo 5s ease-in-out infinite;
+        }
+
+        .cinema-statement .cine-highlight {
+            color: var(--cyan-neon);
+            display: inline-block;
+            animation: pulso-cine-palabra 2.5s ease-in-out infinite;
+        }
+
+        @keyframes cine-pregunta {
+            0% {
+                opacity: 0;
+                letter-spacing: 9px;
+                filter: blur(6px);
+                transform: scale(1.08);
+            }
+            18%, 85% {
+                opacity: 1;
+                letter-spacing: 3px;
+                filter: blur(0);
+                transform: scale(1);
+                text-shadow: 0 0 12px rgba(0, 255, 204, 0.65);
+            }
+            100% {
+                opacity: 0.85;
+                letter-spacing: 3.5px;
+            }
+        }
+
+        @keyframes cine-titulo {
+            0%, 10% {
+                opacity: 0;
+                transform: translateY(12px) scale(0.96);
+                filter: blur(8px);
+            }
+            28%, 88% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+                text-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+            }
+            100% {
+                opacity: 0.92;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes pulso-cine-palabra {
+            0%, 100% {
+                transform: scale(1);
+                text-shadow: 0 0 10px rgba(0, 255, 204, 0.55);
+            }
+            50% {
+                transform: scale(1.05);
+                text-shadow: 0 0 22px rgba(0, 255, 204, 0.95), 0 0 36px rgba(0, 255, 204, 0.55);
+            }
+        }
+
         .audio-controls {
             display: flex;
             align-items: center;
             gap: 14px;
             background: #111;
-            padding: 8px 18px;
+            padding: 7px 16px;
             border-radius: 30px;
             border: 1px solid rgba(0, 255, 204, 0.3);
-            margin-top: 5px;
+            margin-top: 2px;
         }
 
         .audio-btn {
             background: rgba(0, 255, 204, 0.1);
             border: 1px solid var(--cyan-neon);
             color: var(--cyan-neon);
-            width: 36px;
-            height: 36px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
             cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             transition: 0.2s;
         }
 
@@ -364,11 +470,13 @@
 
         @media (max-width: 768px) {
             .grid-servicios { grid-template-columns: 1fr; }
-            #inicio h1 { font-size: 2.1rem; }
+            #inicio h1 { font-size: 2rem; }
+            .cinema-question { font-size: 0.85rem; letter-spacing: 2px; }
+            .cinema-statement { font-size: 1.02rem; }
         }
 
         .servicio-card {
-            background-color: var(--dark-card);
+            background-color: #050505;
             padding: 20px;
             border-radius: 15px;
             border: 1px solid #333;
@@ -378,6 +486,38 @@
             overflow: hidden;
             max-height: 115px;
             position: relative;
+            isolation: isolate;
+        }
+
+        /* Capa de imagen de fondo al 25% de transparencia sobre fondo negro al desplegar */
+        .servicio-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transform: scale(1.06);
+            transition: opacity 0.45s ease, transform 0.6s ease;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .servicio-card.bg-redes::before {
+            background-image: url('REDES.jpg');
+        }
+
+        .servicio-card.bg-artistas::before {
+            background-image: url('ARTISTAS.jpg');
+        }
+
+        .servicio-card.bg-edecanes::before {
+            background-image: url('EDECANES.jpg');
+        }
+
+        .servicio-card.bg-expos::before {
+            background-image: url('EXPOS.jpg');
         }
 
         .servicio-card.abierto,
@@ -385,7 +525,13 @@
             max-height: 300px;
             border-color: var(--cyan-neon);
             box-shadow: 0 10px 25px rgba(0, 255, 204, 0.18);
-            background-color: #161616;
+            background-color: #050505;
+        }
+
+        .servicio-card.abierto::before,
+        .servicio-card:hover::before {
+            opacity: 0.25;
+            transform: scale(1);
         }
 
         .servicio-card h3 {
@@ -393,11 +539,17 @@
             margin-bottom: 6px;
             font-size: 1.15rem;
             text-transform: uppercase;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
         }
 
         .servicio-card p.descripcion-corta {
-            color: var(--text-muted);
+            color: #d4d4d4;
             font-size: 0.88rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
         }
 
         .contenido-desplegable {
@@ -405,6 +557,8 @@
             transform: translateY(10px);
             transition: all 0.35s ease;
             margin-top: 12px;
+            position: relative;
+            z-index: 1;
         }
 
         .servicio-card.abierto .contenido-desplegable,
@@ -418,6 +572,7 @@
             font-size: 0.85rem;
             line-height: 1.45;
             margin-bottom: 12px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
         }
 
         .iconos-servicio {
@@ -430,6 +585,7 @@
 
         .iconos-servicio i {
             animation: flotar-icono 2.2s ease-in-out infinite;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
         }
 
         .iconos-servicio i:nth-child(2) { animation-delay: 0.3s; }
@@ -771,7 +927,6 @@
             border: 1px solid rgba(0, 255, 204, 0.35);
         }
 
-        /* Escenario circular centrado con órbita giratoria lenta */
         .pp-orbit-stage {
             --orbit-size: 500px;
             --orbit-radius: 195px;
@@ -795,7 +950,6 @@
             pointer-events: none;
         }
 
-        /* Rotación lenta del conjunto de propiedades alrededor del centro */
         .pp-orbit-rotator {
             position: relative;
             width: 100%;
@@ -818,7 +972,6 @@
             to { transform: rotate(-360deg); }
         }
 
-        /* Cada propiedad se coloca en un ángulo sobre el radio de la órbita */
         .pp-orbit-item {
             position: absolute;
             top: 50%;
@@ -843,7 +996,6 @@
             animation: contrarrotar-orbita var(--orbit-duration) linear infinite;
         }
 
-        /* Tarjeta compacta de cada propiedad (lista para recibir video en .pp-func-media) */
         .pp-func-card {
             width: 118px;
             background: rgba(15, 15, 15, 0.95);
@@ -904,7 +1056,6 @@
             font-size: 0.66rem;
         }
 
-        /* Botón central fijo INGRESAR */
         .pp-center-btn-wrap {
             position: absolute;
             top: 50%;
@@ -1045,6 +1196,14 @@
                 <video id="video-inicio" src="media point.mp4" autoplay muted loop playsinline controls></video>
             </div>
 
+            <!-- COPY CINEMATOGRÁFICO DE IMPACTO -->
+            <div class="cinema-hook-box">
+                <p class="cinema-question">¿Te recuerdan poco tus clientes?</p>
+                <p class="cinema-statement">
+                    Hacemos que tu marca sea <span class="cine-highlight">inolvidable</span> y tus ventas <span class="cine-highlight">imparables</span>
+                </p>
+            </div>
+
             <div class="audio-controls">
                 <button type="button" class="audio-btn" onclick="toggleAudio()" id="btn-play-pause" title="Pausar / Reproducir música">
                     <i class="fa-solid fa-play" id="icono-play"></i>
@@ -1074,8 +1233,8 @@
             </div>
 
             <div class="grid-servicios">
-                <div class="servicio-card" onmouseenter="pausarServicios(true)" onmouseleave="pausarServicios(false)">
-                    <h3>Redes & Ads</h3>
+                <div class="servicio-card bg-redes" onmouseenter="pausarServicios(true)" onmouseleave="pausarServicios(false)">
+                    <h3>Redes &amp; Ads</h3>
                     <p class="descripcion-corta">Campañas digitales y desarrollo web de alto impacto.</p>
                     <div class="contenido-desplegable">
                         <p class="descripcion-larga">¿Necesitas campañas para Facebook, Instagram, TikTok o tu propia página web? Impulsamos tu marca de ropa, bebida artesanal o negocio con anuncios que sí venden.</p>
@@ -1088,7 +1247,7 @@
                     </div>
                 </div>
 
-                <div class="servicio-card" onmouseenter="pausarServicios(true)" onmouseleave="pausarServicios(false)">
+                <div class="servicio-card bg-artistas" onmouseenter="pausarServicios(true)" onmouseleave="pausarServicios(false)">
                     <h3>Crecimiento Artístico</h3>
                     <p class="descripcion-corta">Proyección, streaming y management para talento.</p>
                     <div class="contenido-desplegable">
@@ -1101,7 +1260,7 @@
                     </div>
                 </div>
 
-                <div class="servicio-card" onmouseenter="pausarServicios(true)" onmouseleave="pausarServicios(false)">
+                <div class="servicio-card bg-edecanes" onmouseenter="pausarServicios(true)" onmouseleave="pausarServicios(false)">
                     <h3>Activaciones BTL</h3>
                     <p class="descripcion-corta">Presencia física, talento promocional y branding.</p>
                     <div class="contenido-desplegable">
@@ -1114,8 +1273,8 @@
                     </div>
                 </div>
 
-                <div class="servicio-card" onmouseenter="pausarServicios(true)" onmouseleave="pausarServicios(false)">
-                    <h3>Eventos & Expos</h3>
+                <div class="servicio-card bg-expos" onmouseenter="pausarServicios(true)" onmouseleave="pausarServicios(false)">
+                    <h3>Eventos &amp; Expos</h3>
                     <p class="descripcion-corta">Producción integral, stands y ambientación.</p>
                     <div class="contenido-desplegable">
                         <p class="descripcion-larga">Armamos la experiencia completa para tu evento o expo: montaje de stands, DJs en vivo, música y personajes temáticos que atraen todas las miradas.</p>
@@ -1263,7 +1422,7 @@
                 <p>Ecosistema integral de gestión comercial, generación con IA, pauta y analítica ejecutiva de <strong>Point Grid Media Agency</strong>.</p>
                 <div class="pp-badge-multimarca">
                     <i class="fa-solid fa-layer-group"></i>
-                    <span>Gestión Multi-Marca • Demo gratuita de 3 días disponible al entrar</span>
+                    <span>Gestión Multi-Marca • Demo gratuita de 12 días disponible al entrar</span>
                 </div>
             </div>
 
