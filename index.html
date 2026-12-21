@@ -169,7 +169,7 @@
             filter: drop-shadow(0 0 6px var(--cyan-neon));
         }
 
-        /* --- FOOTER LEGAL DISCRETO + VISTA AVISO DE PRIVACIDAD --- */
+        /* --- FOOTER LEGAL DISCRETO --- */
         .pp-footer-legal {
             width: 100%;
             max-width: 920px;
@@ -191,71 +191,6 @@
 
         .pp-footer-legal a:hover {
             color: var(--cyan-neon);
-        }
-
-        #aviso-privacidad {
-            justify-content: flex-start;
-            padding-top: 90px;
-            padding-bottom: 48px;
-            text-align: left;
-            background: radial-gradient(circle at top, #0d211d 0%, var(--bg-color) 70%);
-        }
-
-        .privacidad-card {
-            width: 100%;
-            max-width: 860px;
-            background: var(--dark-card);
-            border: 1px solid rgba(0, 255, 204, 0.3);
-            border-radius: 16px;
-            padding: 28px;
-            line-height: 1.65;
-            color: #e2e8f0;
-        }
-
-        .privacidad-card h2 {
-            color: var(--cyan-neon);
-            font-size: 1.8rem;
-            margin-bottom: 6px;
-            text-transform: uppercase;
-        }
-
-        .privacidad-card h3 {
-            color: var(--cyan-neon);
-            font-size: 1.05rem;
-            margin-top: 18px;
-            margin-bottom: 6px;
-        }
-
-        .privacidad-card p,
-        .privacidad-card li {
-            font-size: 0.94rem;
-            color: #cbd5e1;
-        }
-
-        .privacidad-card ul {
-            margin-left: 20px;
-            margin-top: 6px;
-        }
-
-        .btn-volver-priv {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 16px;
-            padding: 8px 16px;
-            border-radius: 999px;
-            border: 1px solid var(--cyan-neon);
-            background: rgba(0, 255, 204, 0.08);
-            color: var(--cyan-neon);
-            font-weight: bold;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-
-        .btn-volver-priv:hover {
-            background: var(--cyan-neon);
-            color: #000000;
         }
 
         /* --- BURBUJA FLOTANTE WHATSAPP + LETRERO SEÑALADOR --- */
@@ -1318,7 +1253,7 @@
 
             <footer class="pp-footer-legal">
                 <span>Point Grid Media Agency</span> ·
-                <a onclick="navegarA('aviso-privacidad', null)">Aviso de Privacidad</a>
+                <a href="privacidad.html">Aviso de Privacidad</a>
             </footer>
         </section>
 
@@ -1394,7 +1329,7 @@
 
             <footer class="pp-footer-legal">
                 <span>Point Grid Media Agency</span> ·
-                <a onclick="navegarA('aviso-privacidad', null)">Aviso de Privacidad</a>
+                <a href="privacidad.html">Aviso de Privacidad</a>
             </footer>
         </section>
 
@@ -1462,7 +1397,7 @@
 
             <footer class="pp-footer-legal">
                 <span>Point Grid Media Agency</span> ·
-                <a onclick="navegarA('aviso-privacidad', null)">Aviso de Privacidad</a>
+                <a href="privacidad.html">Aviso de Privacidad</a>
             </footer>
         </section>
 
@@ -1486,7 +1421,7 @@
 
             <footer class="pp-footer-legal">
                 <span>Point Grid Media Agency</span> ·
-                <a onclick="navegarA('aviso-privacidad', null)">Aviso de Privacidad</a>
+                <a href="privacidad.html">Aviso de Privacidad</a>
             </footer>
         </section>
 
@@ -1537,7 +1472,7 @@
 
             <footer class="pp-footer-legal">
                 <span>Point Grid Media Agency</span> ·
-                <a onclick="navegarA('aviso-privacidad', null)">Aviso de Privacidad</a>
+                <a href="privacidad.html">Aviso de Privacidad</a>
             </footer>
         </section>
 
@@ -1633,54 +1568,8 @@
 
             <footer class="pp-footer-legal">
                 <span>Point Grid Media Agency</span> ·
-                <a onclick="navegarA('aviso-privacidad', null)">Aviso de Privacidad</a>
+                <a href="privacidad.html">Aviso de Privacidad</a>
             </footer>
-        </section>
-
-        <!-- PÁGINA LEGAL: AVISO DE PRIVACIDAD (NO APARECE EN EL MENÚ SUPERIOR) -->
-        <section id="aviso-privacidad" class="pagina">
-            <div class="privacidad-card">
-                <button type="button" class="btn-volver-priv" onclick="navegarA('inicio', document.querySelector('.nav-links a'))">
-                    <i class="fa-solid fa-arrow-left"></i> Volver al inicio
-                </button>
-
-                <h2>Aviso de Privacidad</h2>
-                <p><strong>Última actualización:</strong> 21 de diciembre de 2026</p>
-
-                <h3>1. Responsable del tratamiento de datos</h3>
-                <p>
-                    <strong>Luis Bernardo González Huerta</strong> (operando comercialmente como <strong>Point Grid Media Agency</strong>),
-                    con domicilio en <strong>Lomas de Cartagena, Tultitlán, Estado de México, México</strong>, y correo de contacto
-                    <strong>contacto@pointgridmx.com</strong>, es responsable del tratamiento de los datos personales recabados a través
-                    de este sitio web y de la plataforma <strong>Perfect Point</strong>.
-                </p>
-
-                <h3>2. Datos personales que recabamos</h3>
-                <ul>
-                    <li>Datos de identificación y contacto: nombre o marca, teléfono y correo electrónico.</li>
-                    <li>Datos de perfil o proyecto enviados en el formulario de contacto o solicitudes de acceso.</li>
-                    <li>Identificadores y permisos técnicos autorizados por el usuario al conectar cuentas de Meta (Facebook, Instagram o Ads), en su caso.</li>
-                </ul>
-
-                <h3>3. Finalidades del tratamiento</h3>
-                <p>
-                    Utilizamos los datos para responder cotizaciones, brindar servicios de marketing digital, gestionar cuentas en
-                    Perfect Point y, cuando el usuario lo autorice explícitamente, operar funciones de publicación, analítica o
-                    administración de campañas. No vendemos ni comercializamos bases de datos a terceros.
-                </p>
-
-                <h3>4. Derechos ARCO y eliminación de datos</h3>
-                <p>
-                    Puedes ejercer tus derechos de Acceso, Rectificación, Cancelación y Oposición (ARCO), o solicitar la revocación
-                    de permisos y eliminación de datos de tu cuenta o integración de Meta, enviando un correo a
-                    <strong>contacto@pointgridmx.com</strong> con el asunto <em>"Eliminación de datos / ARCO"</em>.
-                </p>
-
-                <h3>5. Cambios al aviso</h3>
-                <p>
-                    Cualquier actualización a este aviso se publicará en esta misma vista con su fecha vigente.
-                </p>
-            </div>
         </section>
 
     </div>
@@ -1764,12 +1653,7 @@
             });
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            intentarReproducir();
-            if (window.location.hash === "#aviso-privacidad") {
-                navegarA("aviso-privacidad", null);
-            }
-        });
+        document.addEventListener('DOMContentLoaded', intentarReproducir);
         window.addEventListener('load', intentarReproducir);
 
         // 2. Efecto Máquina de Escribir (Servicios)
